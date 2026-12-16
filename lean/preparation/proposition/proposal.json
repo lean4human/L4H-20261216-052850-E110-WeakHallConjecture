@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "设 $x,y$ 为正整数，令 $k=y^2-x^3$。",
+      "id": "positive-integer-bases",
+      "lean_fragment": "∀ x y : ℤ, 0 < x → 0 < y →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "差值 $k$ 可以为正或为负。假设 $x,y\\in\\mathbb Z_{>0}$ 且 $k\\ne 0$。",
+      "id": "signed-nonzero-gap",
+      "lean_fragment": "∀ x y : ℤ, 0 < x → 0 < y → y ^ (2 : ℕ) ≠ x ^ (3 : ℕ) →\n      C * Real.rpow (x : ℝ) ((1 / 2 : ℝ) - ε) ≤\n        (↑(|y ^ (2 : ℕ) - x ^ (3 : ℕ)|) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every real $\\varepsilon>0$, there exists a real constant $C_\\varepsilon>0$",
+      "id": "arbitrary-positive-exponent-loss",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x$ and $y$ be positive integers and put $k=y^2-x^3$. Prove or refute the following assertion. For every real $\\varepsilon>0$, there exists a real constant $C_\\varepsilon>0$ such that whenever $k\\ne 0$,\n$$\n|y^2-x^3|\\ge C_\\varepsilon x^{1/2-\\varepsilon}\n$$\nfor all such pairs $(x,y)$.",
+      "id": "one-coefficient-for-all-pairs",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧\n    ∀ x y : ℤ, 0 < x → 0 < y → y ^ (2 : ℕ) ≠ x ^ (3 : ℕ) →\n      C * Real.rpow (x : ℝ) ((1 / 2 : ℝ) - ε) ≤\n        (↑(|y ^ (2 : ℕ) - x ^ (3 : ℕ)|) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "量词涵盖所有这类数对，包括 $\\gcd(x,y)>1$ 的数对。",
+      "id": "includes-nonprimitive-pairs",
+      "lean_fragment": "∀ x y : ℤ, 0 < x → 0 < y → y ^ (2 : ℕ) ≠ x ^ (3 : ℕ) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "等价地，对每个实数 $\\varepsilon>0$，满足 $x,y\\ge 1$、$y^2=x^3+k$ 和 $0<|k|<x^{1/2-\\varepsilon}$ 的整数三元组 $(x,y,k)$ 只有有限多个。",
+      "id": "equivalent-finiteness",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n  ∃ C : ℝ, 0 < C ∧\n    ∀ x y : ℤ, 0 < x → 0 < y → y ^ (2 : ℕ) ≠ x ^ (3 : ℕ) →\n      C * Real.rpow (x : ℝ) ((1 / 2 : ℝ) - ε) ≤\n        (↑(|y ^ (2 : ℕ) - x ^ (3 : ℕ)|) : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-037fed825b59434ac38c0ad181ec38af61ce6e32",
+  "reading": {
+    "en": {
+      "contribution": "This entry presents the conjecture in English and Chinese and formalizes its uniform lower bound for all positive integer base pairs whose powers differ. Laniewski and Müller prove the equivalence with an approximation-gain criterion and explain how the abc conjecture would imply the weak bound.",
+      "credit": "Marshall Hall Jr. posed the square-root bound. Gebel, Pethő and Zimmer record an equivalent weakened estimate and credit Serge Lang. Noam D. Elkies uses the exponent-loss formulation and reports a bounded search. The adopted statement is the restatement by R. Laniewski and K. Müller.",
+      "motivation": "How close can a positive integer square come to a positive integer cube without equaling it? The conjecture asks for a uniform lower bound on the gap that grows like a power of the cube base, allowing any fixed positive loss from the square-root exponent.",
+      "statement": "Let $x$ and $y$ be positive integers and put $k=y^2-x^3$. Prove or refute the following assertion. For every real $\\varepsilon>0$, there exists a real constant $C_\\varepsilon>0$ such that whenever $k\\ne 0$,\n$$\n|y^2-x^3|\\ge C_\\varepsilon x^{1/2-\\varepsilon}\n$$\nfor all such pairs $(x,y)$.\n\nEquivalently, for each real $\\varepsilon>0$ there are only finitely many integer triples $(x,y,k)$ with $x,y\\ge 1$, $y^2=x^3+k$, and $0<|k|<x^{1/2-\\varepsilon}$.",
+      "title": "Weak Hall’s Conjecture"
+    },
+    "zh": {
+      "contribution": "本站提供中英题面，将平方与立方不同的所有正整数底数对上的统一下界形式化。Laniewski 与 Müller 给出了等价的逼近增益判据，并说明 abc 猜想如何推出弱下界。",
+      "credit": "马歇尔·霍尔提出平方根下界。Gebel、Pethő 和 Zimmer 记录了等价的弱估计，并将其归于塞尔日·朗。埃尔基斯写出了指数损失形式，并报告了有限范围内的搜索。本题采用 R. Laniewski 与 K. Müller 的重述。",
+      "motivation": "当正整数的平方与另一个正整数的立方不相等时，两者可以有多接近？猜想允许从平方根指数减去任意固定的正数，并要求余下的幂给出差值大小的统一下界。",
+      "statement": "设 $x,y$ 为正整数，令 $k=y^2-x^3$。证明或否证下列命题。对每个实数 $\\varepsilon>0$，存在实常数 $C_\\varepsilon>0$，使所有满足 $k\\ne 0$ 的数对 $(x,y)$ 都满足下列不等式。\n$$\n|y^2-x^3|\\ge C_\\varepsilon x^{1/2-\\varepsilon}\n$$\n\n等价地，对每个实数 $\\varepsilon>0$，满足 $x,y\\ge 1$、$y^2=x^3+k$ 和 $0<|k|<x^{1/2-\\varepsilon}$ 的整数三元组 $(x,y,k)$ 只有有限多个。",
+      "title": "霍尔猜想的弱形式"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-052850-E110-WeakHallConjecture",
+  "review_scope": {
+    "boundary_cases": "Unequal powers exclude the exact square-cube coincidences. Losses of at least one half admit coefficient one because a positive integer base is at least one and the nonzero integer gap magnitude is at least one. A strict square-root search cutoff for an integer gap can be tested by squaring the positive gap and comparing with the cube base. A fixed integer bound on the gap gives a different search scope.",
+    "correspondence": {
+      "conclusion": "Each positive loss admits a single positive real coefficient that works for all eligible pairs. This claim is equivalent to finiteness of the strict small-gap exceptions at every positive loss.",
+      "correspondence": "The bilingual title, statement, assumptions and source agree with the frozen manuscript and the revision-three management content. The English and Chinese formulas render with KaTeX 0.19.1. The unchanged target bytes match the prior and current target digests and the proposition body matches the saved Lean statement.",
+      "definitions": "In both languages the gap is the square minus the cube. The Lean expression uses integer powers, integer subtraction and absolute value, then coerces the magnitude to the reals for comparison with the real-power lower bound.",
+      "hypotheses": "Both bases are positive integers and their powers differ. Every positive real exponent loss is admitted, including losses at or above one half. The conditions admit pairs with a common divisor.",
+      "reviewer": "site-review-uhItV21Sxydn4qMZ_jSYbLK4xjQTk7Np-nSAnuF5et4",
+      "scope": "The site taxonomy entries are number theory, research paper, conjecture and classic problems, with conjecture as the sole primary form. The anchored first reference is the adopted arithmetic restatement. The Hall square-root assertion, Lang’s weaker estimate and Elkies’s geometric search context have separate attributions in the cited evidence. The archived title and source searches cover the stated duplicate-check scope.",
+      "source_statement": "Laniewski and Müller, arXiv version one, dated 28 September 2026, page one, Conjecture 1.1 and the paragraph immediately following it. The first saved reference links directly to Conjecture 1.1 and records this restatement as open on that date."
+    },
+    "dependencies": "The frozen file imports Mathlib and uses its positive-base real power. The unconditional source statement has no abc premise. The review uses static Lean correspondence and the two-way finite-exception argument, plus the paper’s dated open status and exact anchors.",
+    "domains": "The bases and the signed gap are integers. The exponent, positive coefficient, coerced absolute gap and lower-bound comparison are real. The source triple adds only the uniquely determined integer difference.",
+    "nonvacuity": "Cube base two and square base three give gap one and a strict exception at loss one quarter. Cube base and square base both equal to two give gap minus four and show the inclusion of nonprimitive pairs. A disproof would exhibit one positive loss for which eligible pairs make the gap-to-power ratio arbitrarily small.",
+    "preparer": "site-publication-037fed825b59434ac38c0ad181ec38af61ce6e32",
+    "reviewer": "site-review-uhItV21Sxydn4qMZ_jSYbLK4xjQTk7Np-nSAnuF5et4",
+    "source_sha256": "c93ff38835744151e837e5dfe92419cc3681ac7ed1e57e23b6a73692cc660d58",
+    "target_digest": "9499a5e543ff82efa791efa5af407fb6596d51c9961b94046167f644d520f59f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. Laniewski",
+      "K. Müller"
+    ],
+    "locator": "Laniewski and Müller, arXiv version 1, p. 1, Introduction, Conjecture 1.1 and its equivalence paragraph. Compare Elkies, arXiv version 1, p. 2 and p. 22, Section 4.1, displayed inequality 31.",
+    "path": "README.md",
+    "prior_credit": "Marshall Hall Jr. posed the original square-root bound in 1971. Gebel, Pethő and Zimmer explicitly state an equivalent weak bound in 1998, citing Lang’s 1983 chapter. Elkies states the exponent-loss form in 2000 and reports a finite search. Laniewski and Müller give an approximation-gain characterization and derive the weak bound for all solutions under the abc conjecture.",
+    "revision": "037fed825b59434ac38c0ad181ec38af61ce6e32",
+    "sha256": "c93ff38835744151e837e5dfe92419cc3681ac7ed1e57e23b6a73692cc660d58"
+  },
+  "source_digest": "c93ff38835744151e837e5dfe92419cc3681ac7ed1e57e23b6a73692cc660d58",
+  "sources": {
+    "README.md": {
+      "sha256": "c93ff38835744151e837e5dfe92419cc3681ac7ed1e57e23b6a73692cc660d58"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ ε : ℝ, 0 < ε →\n  ∃ C : ℝ, 0 < C ∧\n    ∀ x y : ℤ, 0 < x → 0 < y → y ^ (2 : ℕ) ≠ x ^ (3 : ℕ) →\n      C * Real.rpow (x : ℝ) ((1 / 2 : ℝ) - ε) ≤\n        (↑(|y ^ (2 : ℕ) - x ^ (3 : ℕ)|) : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "9499a5e543ff82efa791efa5af407fb6596d51c9961b94046167f644d520f59f"
+  },
+  "target_id": "proposition"
+}
