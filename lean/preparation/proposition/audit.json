@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cube base one is admitted. The pair with both bases one is excluded by equality of the powers, and the pair one and two has gap three.",
+      "clause": "positive-integer-bases",
+      "conclusion": "The lower bound applies to every positive pair that passes the nonzero gap guard, with the exponent applied to the cube base.",
+      "definitions": "Strict positivity on the integer type is equivalent to being at least one for each coordinate of the source triple.",
+      "dependencies": "Integer order gives the equivalence of strict positivity and being at least one. The positive integer cube base casts to a positive real.",
+      "hypotheses": "The positivity guards apply separately to the cube base and to the square base. Their powers are consequently both nonzero.",
+      "nonvacuity": "The cube base two and square base three give an admissible positive pair with gap one.",
+      "quantifiers": "The universal pair binder covers each ordered pair of integers after the loss and its coefficient have been chosen.",
+      "scope_and_credit": "The domain agrees with Laniewski and Müller’s Conjecture 1.1 and Definition 2.1, and with Elkies’s scope in Section 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Cube base four and square base eight give equality and are excluded. Cube base two and square base two give a negative gap of minus four.",
+      "clause": "signed-nonzero-gap",
+      "conclusion": "The real lower bound is compared to the integer gap magnitude after coercion, so reversing the sign convention leaves the assertion equivalent.",
+      "definitions": "The square minus the cube is computed over the integers. Its absolute value is formed before coercion to the reals.",
+      "dependencies": "The integer absolute value is unchanged under negation. Its real coercion preserves the magnitude and supports comparison with a real number.",
+      "hypotheses": "Inequality of the two powers is equivalent to a nonzero difference. Both signs of the difference satisfy this hypothesis.",
+      "nonvacuity": "With cube base two, square bases two and three supply admissible gaps of opposite signs, with magnitudes four and one.",
+      "quantifiers": "For each permissible pair the ordered difference determines one integer gap. Quantifying over triples in the source adds no free choice of gap.",
+      "scope_and_credit": "Laniewski and Müller use square minus cube. Elkies’s equation 30 uses the opposite sign and equation 31 takes the absolute value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a loss of at least one half the powered cube base is at most one, while the integer magnitude is at least one. Coefficient one suffices in that range.",
+      "clause": "arbitrary-positive-exponent-loss",
+      "conclusion": "For each loss the exponent is fixed for every eligible pair, with the right to choose a new positive coefficient when the loss changes.",
+      "definitions": "The real exponent in the bound is one half minus the loss. On a positive real base, the real power agrees with the usual exponential of the exponent times the logarithm of the base.",
+      "dependencies": "Positive-base real powers obey the ordinary monotonic comparison in the exponent at bases at least one. This justifies both the large-loss edge case and restriction from the original bound.",
+      "hypotheses": "The loss is strictly positive and there is no upper restriction. In particular the frozen claim includes a zero or negative resulting exponent.",
+      "nonvacuity": "Loss one quarter gives positive exponent one quarter. As the cube base grows, the powered base then grows without bound, so integer discreteness alone does not establish the uniform estimate.",
+      "quantifiers": "The outer binder ranges over all real losses with a strict positivity guard. Every such loss has its own existential coefficient.",
+      "scope_and_credit": "Hall’s original exponent is one half with a fixed positive coefficient. The Lang estimate quoted by Gebel, Pethő and Zimmer yields an exponent equal to the reciprocal of twice the sum of one and its positive loss parameter. Those exponents fill the interval strictly between zero and one half. The coefficient-one argument supplies the remaining losses.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A non-strict estimate with a positive coefficient yields a strict estimate on halving that coefficient, since the powered base is positive for every eligible pair.",
+      "clause": "one-coefficient-for-all-pairs",
+      "conclusion": "At each loss the ratio of gap magnitude to powered cube base has a strictly positive lower bound across the full admissible domain.",
+      "definitions": "The coefficient is real. The Lean comparison places its product with the real power on the left of a non-strict lower-bound comparison.",
+      "dependencies": "Division by the positive real power preserves the order. The resulting ratios make explicit why choosing a coefficient after the pair would be a substantially weaker assertion.",
+      "hypotheses": "The coefficient and the power are positive. Every tested pair has two positive integer bases and unequal powers.",
+      "nonvacuity": "The base pair two and three has gap one and puts a finite upper bound on any possible coefficient at a fixed loss. The requirement of positive coefficient precludes the automatic zero bound.",
+      "quantifiers": "For each fixed positive loss a single positive coefficient is chosen before the universal pair binder, so both coordinates vary with the coefficient held fixed.",
+      "scope_and_credit": "The paragraph following Conjecture 1.1 states this positive-constant form. The Lang form in Gebel, Pethő and Zimmer is equivalent by taking a positive root and absorbing the resulting constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With cube base two and square base two, the greatest common divisor is two and the powers are unequal. This pair falls inside the statement.",
+      "clause": "includes-nonprimitive-pairs",
+      "conclusion": "The positive lower bound is asserted simultaneously for primitive and nonprimitive eligible pairs.",
+      "definitions": "A source triple is primitive when its positive bases are coprime. This classifies admissible triples by an extra property.",
+      "dependencies": "Definition 2.1 of the source distinguishes solution from primitive solution. Remark 4.2 explicitly treats the conditional extension to the entire solution set.",
+      "hypotheses": "The pair guard checks positivity and unequal powers. It imposes no coprimality condition and uses no hypothesis about the abc conjecture.",
+      "nonvacuity": "Cube base two with square base three is primitive, and cube base two with square base two is nonprimitive. Both contribute positive ratios to the very same lower-bound problem.",
+      "quantifiers": "The same universal pair binder includes primitive and nonprimitive pairs for each fixed loss and coefficient.",
+      "scope_and_credit": "Conjecture 1.1 quantifies over all solutions. Corollary 4.1 on primitive solutions and Remark 4.2 on all solutions provide a conditional implication from abc.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty exceptional list gives coefficient one. A ratio equal to one is outside the strict exception set and already satisfies the unit-coefficient comparison.",
+      "clause": "equivalent-finiteness",
+      "conclusion": "From finiteness, choose the minimum of one and the finite list of exceptional ratios. In the opposite direction the half-loss estimate eliminates all sufficiently large cube bases, and the upper bound on the square leaves finitely many square bases.",
+      "definitions": "A source triple is identified by its two positive bases and their unique gap. An exception uses a strict comparison with the powered cube base at the prescribed loss.",
+      "dependencies": "The half-loss argument uses the growth of a positive real power and the multiplication rule on positive bases. Finiteness then follows from the discreteness of both positive integer coordinates.",
+      "hypotheses": "All ratios at exceptions are positive because the gap is nonzero and the powered base is positive. For each bounded cube base in an exception, the square is less than the cube plus the threshold.",
+      "nonvacuity": "Cube base two and square base three give a strict exception at loss one quarter. It has positive ratio and can be absorbed into the constant when the exception set is finite.",
+      "quantifiers": "Both claims hold for every positive real loss. To prove finite exceptions at that loss from the bound, use the coefficient supplied at half the prescribed loss.",
+      "scope_and_credit": "Conjecture 1.1 and the following paragraph give this equivalence. A search up to a fixed cube-base cutoff and a finite-range computation in the gap variable have distinct scopes from the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bc05081f8fc23d470e68ebbf31c074127cd3d68dc7799b64b7a3340845e5b149",
+  "repository": "lean4human/L4H-20261216-052850-E110-WeakHallConjecture",
+  "reviewer_operation": "site-review-uhItV21Sxydn4qMZ_jSYbLK4xjQTk7Np-nSAnuF5et4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first saved reference locates the adopted arithmetic conjecture at Laniewski and Müller, arXiv version one, printed page one, Conjecture 1.1 and the following paragraph. Given finite exceptions at a fixed loss, the minimum of one and their positive gap-to-power ratios gives the common coefficient. Given the bound at half the loss, the ratio at the desired loss is at least the corresponding coefficient times a growing positive power of the cube base. Only finitely many cube bases remain, and for each of them the small-gap condition bounds the positive square base. This proves equivalence in both directions over the full domain of Definition 2.1. At losses of at least one half the integer gap has magnitude at least one and the power is at most one. Finkelstein’s contemporary review and Elkies’s Section 4.1 report Hall’s fixed square-root exponent with a positive absolute coefficient, which implies the weak estimate because every cube base is at least one. The suggested one-fifth coefficient in the review describes the cases known at the time. Gebel, Pethő and Zimmer, printed page 365, attribute a power of the gap greater than one to Lang. Taking the corresponding positive root gives an exponent equal to the reciprocal of twice the sum of one and the loss parameter, ranging over all positive exponents below one half. The reverse transformation uses the same root index and a smaller coefficient for strictness. Lang’s accessible 1983 preview locates the surrounding elliptic-curve and integral-point discussion. The text of its second section and the precise first occurrence of the weak form remain unverified. The second saved reference therefore records the verified 1998 source year without assigning priority. Elkies’s introduction gives the geometric problem of rational points of bounded height near a plane curve, and Sections 4.1 and 4.2 state and investigate the more specific square-cube arithmetic problem. His reported square-root search uses a fixed coefficient of one and a finite cube-base ceiling. Danilov’s infinite family below a coefficient of one distinguishes that threshold from Hall’s existential coefficient. At a fixed integer cutoff on the gap, finiteness also follows by applying Siegel’s theorem separately to the finitely many nonzero Mordell parameters. These are different assertions from the growing weak Hall threshold. The approximation-gain characterization and the implication from abc explain the scope of the modern restatement, which records no unconditional resolution.",
+  "source_digest": "c93ff38835744151e837e5dfe92419cc3681ac7ed1e57e23b6a73692cc660d58",
+  "target_id": "proposition"
+}
