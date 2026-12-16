@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-052850-E110-WeakHallConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "9499a5e543ff82efa791efa5af407fb6596d51c9961b94046167f644d520f59f",
+      "source": {
+        "revision": "485a0f15c156f54a04e4d33515a876615669ec1f",
+        "path": "README.md",
+        "sha256": "bbea6c27ca3a22785031221ec7f084f22badeddc2c99cc81f4a9d8dff8b57835",
+        "authors": [
+          "R. Laniewski",
+          "K. Müller"
+        ],
+        "locator": "Laniewski and Müller, arXiv version 1, p. 1, Introduction, Conjecture 1.1 and its equivalence paragraph. Compare Elkies, arXiv version 1, p. 2 and p. 22, Section 4.1, displayed inequality 31.",
+        "prior_credit": "Marshall Hall Jr. posed the original square-root bound in 1971. Gebel, Pethő and Zimmer explicitly state an equivalent weak bound in 1998, citing Lang’s 1983 chapter. Elkies states the exponent-loss form in 2000 and reports a finite search. Laniewski and Müller give an approximation-gain characterization and derive the weak bound for all solutions under the abc conjecture."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $x$ and $y$ be positive integers and put $k=y^2-x^3$. Prove or refute the following assertion. For every real $\\varepsilon>0$, there exists a real constant $C_\\varepsilon>0$ such that whenever $k\\ne 0$,\n$$\n|y^2-x^3|\\ge C_\\varepsilon x^{1/2-\\varepsilon}\n$$\nfor all such pairs $(x,y)$.\n\nEquivalently, for each real $\\varepsilon>0$ there are only finitely many integer triples $(x,y,k)$ with $x,y\\ge 1$, $y^2=x^3+k$, and $0<|k|<x^{1/2-\\varepsilon}$.",
+          "title": "Weak Hall’s Conjecture",
+          "value": "A proof would give a uniform lower bound, with every fixed positive loss in the exponent, for nonzero differences between integer squares and cubes. A disproof would exhibit an exponent loss for which no positive constant works."
+        },
+        "zh": {
+          "statement": "设 $x,y$ 为正整数，令 $k=y^2-x^3$。证明或否证下列命题。对每个实数 $\\varepsilon>0$，存在实常数 $C_\\varepsilon>0$，使所有满足 $k\\ne 0$ 的数对 $(x,y)$ 都满足下列不等式。\n$$\n|y^2-x^3|\\ge C_\\varepsilon x^{1/2-\\varepsilon}\n$$\n\n等价地，对每个实数 $\\varepsilon>0$，满足 $x,y\\ge 1$、$y^2=x^3+k$ 和 $0<|k|<x^{1/2-\\varepsilon}$ 的整数三元组 $(x,y,k)$ 只有有限多个。",
+          "title": "霍尔猜想的弱形式",
+          "value": "证明猜想将为整数平方和立方的非零差给出统一下界，并允许指数有任意固定的正损失。否证猜想则要找出一个固定的正指数损失，使任何正常数都无法给出该下界。"
+        }
+      }
+    }
+  }
 }
