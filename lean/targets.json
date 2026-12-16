@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "9499a5e543ff82efa791efa5af407fb6596d51c9961b94046167f644d520f59f",
-      "source": {
-        "revision": "037fed825b59434ac38c0ad181ec38af61ce6e32",
-        "path": "README.md",
-        "sha256": "c93ff38835744151e837e5dfe92419cc3681ac7ed1e57e23b6a73692cc660d58",
-        "authors": [
-          "R. Laniewski",
-          "K. Müller"
-        ],
-        "locator": "Laniewski and Müller, arXiv version 1, p. 1, Introduction, Conjecture 1.1 and its equivalence paragraph. Compare Elkies, arXiv version 1, p. 2 and p. 22, Section 4.1, displayed inequality 31.",
-        "prior_credit": "Marshall Hall Jr. posed the original square-root bound in 1971. Gebel, Pethő and Zimmer explicitly state an equivalent weak bound in 1998, citing Lang’s 1983 chapter. Elkies states the exponent-loss form in 2000 and reports a finite search. Laniewski and Müller give an approximation-gain characterization and derive the weak bound for all solutions under the abc conjecture."
-      },
       "reading": {
         "en": {
           "statement": "Let $x$ and $y$ be positive integers and put $k=y^2-x^3$. Prove or refute the following assertion. For every real $\\varepsilon>0$, there exists a real constant $C_\\varepsilon>0$ such that whenever $k\\ne 0$,\n$$\n|y^2-x^3|\\ge C_\\varepsilon x^{1/2-\\varepsilon}\n$$\nfor all such pairs $(x,y)$.\n\nEquivalently, for each real $\\varepsilon>0$ there are only finitely many integer triples $(x,y,k)$ with $x,y\\ge 1$, $y^2=x^3+k$, and $0<|k|<x^{1/2-\\varepsilon}$.",
@@ -36,7 +23,44 @@
           "title": "霍尔猜想的弱形式",
           "value": "证明猜想将为整数平方和立方的非零差给出统一下界，并允许指数有任意固定的正损失。否证猜想则要找出一个固定的正指数损失，使任何正常数都无法给出该下界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Unequal powers exclude the exact square-cube coincidences. Losses of at least one half admit coefficient one because a positive integer base is at least one and the nonzero integer gap magnitude is at least one. A strict square-root search cutoff for an integer gap can be tested by squaring the positive gap and comparing with the cube base. A fixed integer bound on the gap gives a different search scope.",
+        "correspondence": {
+          "conclusion": "Each positive loss admits a single positive real coefficient that works for all eligible pairs. This claim is equivalent to finiteness of the strict small-gap exceptions at every positive loss.",
+          "correspondence": "The bilingual title, statement, assumptions and source agree with the frozen manuscript and the revision-three management content. The English and Chinese formulas render with KaTeX 0.19.1. The unchanged target bytes match the prior and current target digests and the proposition body matches the saved Lean statement.",
+          "definitions": "In both languages the gap is the square minus the cube. The Lean expression uses integer powers, integer subtraction and absolute value, then coerces the magnitude to the reals for comparison with the real-power lower bound.",
+          "hypotheses": "Both bases are positive integers and their powers differ. Every positive real exponent loss is admitted, including losses at or above one half. The conditions admit pairs with a common divisor.",
+          "reviewer": "site-review-uhItV21Sxydn4qMZ_jSYbLK4xjQTk7Np-nSAnuF5et4",
+          "scope": "The site taxonomy entries are number theory, research paper, conjecture and classic problems, with conjecture as the sole primary form. The anchored first reference is the adopted arithmetic restatement. The Hall square-root assertion, Lang’s weaker estimate and Elkies’s geometric search context have separate attributions in the cited evidence. The archived title and source searches cover the stated duplicate-check scope.",
+          "source_statement": "Laniewski and Müller, arXiv version one, dated 28 September 2026, page one, Conjecture 1.1 and the paragraph immediately following it. The first saved reference links directly to Conjecture 1.1 and records this restatement as open on that date."
+        },
+        "dependencies": "The frozen file imports Mathlib and uses its positive-base real power. The unconditional source statement has no abc premise. The review uses static Lean correspondence and the two-way finite-exception argument, plus the paper’s dated open status and exact anchors.",
+        "domains": "The bases and the signed gap are integers. The exponent, positive coefficient, coerced absolute gap and lower-bound comparison are real. The source triple adds only the uniquely determined integer difference.",
+        "evidence": {
+          "audit_sha256": "e227e070c07a23948286839dcb89a249241fad33b467bd006873c7f27fd2b6ab",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc05081f8fc23d470e68ebbf31c074127cd3d68dc7799b64b7a3340845e5b149"
+        },
+        "nonvacuity": "Cube base two and square base three give gap one and a strict exception at loss one quarter. Cube base and square base both equal to two give gap minus four and show the inclusion of nonprimitive pairs. A disproof would exhibit one positive loss for which eligible pairs make the gap-to-power ratio arbitrarily small.",
+        "preparer": "site-publication-037fed825b59434ac38c0ad181ec38af61ce6e32",
+        "reviewer": "site-review-uhItV21Sxydn4qMZ_jSYbLK4xjQTk7Np-nSAnuF5et4",
+        "source_sha256": "c93ff38835744151e837e5dfe92419cc3681ac7ed1e57e23b6a73692cc660d58",
+        "target_digest": "9499a5e543ff82efa791efa5af407fb6596d51c9961b94046167f644d520f59f"
+      },
+      "source": {
+        "authors": [
+          "R. Laniewski",
+          "K. Müller"
+        ],
+        "locator": "Laniewski and Müller, arXiv version 1, p. 1, Introduction, Conjecture 1.1 and its equivalence paragraph. Compare Elkies, arXiv version 1, p. 2 and p. 22, Section 4.1, displayed inequality 31.",
+        "path": "README.md",
+        "prior_credit": "Marshall Hall Jr. posed the original square-root bound in 1971. Gebel, Pethő and Zimmer explicitly state an equivalent weak bound in 1998, citing Lang’s 1983 chapter. Elkies states the exponent-loss form in 2000 and reports a finite search. Laniewski and Müller give an approximation-gain characterization and derive the weak bound for all solutions under the abc conjecture.",
+        "revision": "037fed825b59434ac38c0ad181ec38af61ce6e32",
+        "sha256": "c93ff38835744151e837e5dfe92419cc3681ac7ed1e57e23b6a73692cc660d58"
+      },
+      "state": "ready",
+      "target_digest": "9499a5e543ff82efa791efa5af407fb6596d51c9961b94046167f644d520f59f"
     }
   }
 }
