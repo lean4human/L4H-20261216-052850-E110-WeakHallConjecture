@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "9499a5e543ff82efa791efa5af407fb6596d51c9961b94046167f644d520f59f",
       "source": {
-        "revision": "485a0f15c156f54a04e4d33515a876615669ec1f",
+        "revision": "037fed825b59434ac38c0ad181ec38af61ce6e32",
         "path": "README.md",
-        "sha256": "bbea6c27ca3a22785031221ec7f084f22badeddc2c99cc81f4a9d8dff8b57835",
+        "sha256": "c93ff38835744151e837e5dfe92419cc3681ac7ed1e57e23b6a73692cc660d58",
         "authors": [
           "R. Laniewski",
           "K. Müller"
